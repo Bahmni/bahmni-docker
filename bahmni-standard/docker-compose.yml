@@ -714,6 +714,7 @@ services:
       OPENMRS_ATOMFEED_PASSWORD: ${OPENMRS_ATOMFEED_PASSWORD:?}
       CONCEPT_CODE_RESOLVER_SOURCE_PRIORITY: ${PACS_CONCEPT_CODE_RESOLVER_SOURCE_PRIORITY:?}
       CREATE_IMAGING_STUDY_ENABLED: ${CREATE_IMAGING_STUDY_ENABLED}
+      DCM4CHEE_BASE_URL: ${DCM4CHEE_BASE_URL:?}
     logging: *log-config
     restart: ${RESTART_POLICY}
 
@@ -727,6 +728,9 @@ services:
       POSTGRES_DB: ${PACS_INTEGRATION5_DB_NAME:?}
       POSTGRES_USER: ${PACS_INTEGRATION5_DB_USERNAME:?}
       POSTGRES_PASSWORD: ${PACS_INTEGRATION5_DB_PASSWORD:?}
+      # pacs-simulator ships libpq < 10, which cannot do scram-sha-256
+      POSTGRES_HOST_AUTH_METHOD: md5
+      POSTGRES_INITDB_ARGS: "--auth-host=md5 --auth-local=md5"
     volumes:
       - pacs_integration_postgres_data:/var/lib/postgresql/data
     healthcheck:
