@@ -35,4 +35,10 @@ run-bahmni.sh .env.local
 
 Please choose the appropriate environment variables file based on your requirements and make sure the respective `.env` or `.env-dev` file is properly configured before running the commands.
 
+## Optional components
+
+Some components are not part of the default distribution and must be enabled explicitly:
+
+- [AtomFeed Console](docs/atomfeed-console.md) — optional administrative tool, disabled by default and no longer exposed through the Bahmni Proxy.
+
 For detailed instructions and further information, please refer to the [Wiki Page](https://bahmni.atlassian.net/wiki/spaces/BAH/pages/299630726/Running+Bahmni+on+Docker) mentioned above.
