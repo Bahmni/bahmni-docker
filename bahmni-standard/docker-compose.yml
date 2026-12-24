@@ -550,29 +550,6 @@ services:
     logging: *log-config
     restart: ${RESTART_POLICY}
 
-
-  atomfeed-console:
-    image: bahmni/atomfeed-console:${ATOMFEED_CONSOLE_IMAGE_TAG:?}
-    profiles: ["atomfeed-console"]
-    restart: ${RESTART_POLICY}
-    environment:
-      TZ: ${TZ}
-      OPENMRS_DB_HOST: ${OPENMRS_DB_HOST}
-      OPENMRS_DB_NAME: ${OPENMRS_DB_NAME}
-      OPENMRS_DB_USERNAME: ${OPENMRS_DB_USERNAME}
-      OPENMRS_DB_PASSWORD: ${OPENMRS_DB_PASSWORD}
-      ODOO_DB_HOST: ${ODOO_DB_HOST}
-      ODOO_DB_NAME: ${ODOO_DB_NAME}
-      ODOO_DB_USER: ${ODOO_DB_USER}
-      ODOO_DB_PASSWORD: ${ODOO_DB_PASSWORD}
-      OPENELIS_DB_HOST: ${OPENELIS_DB_HOST}
-      OPENELIS_DB_USER: ${OPENELIS_DB_USER}
-      OPENELIS_DB_PASSWORD: ${OPENELIS_DB_PASSWORD}
-      PACS_INTEGRATION_DB_HOST: ${PACS_DB_HOST}
-      PACS_INTEGRATION_DB_NAME: ${PACS_INTEGRATION_DB_NAME}
-      PACS_INTEGRATION_DB_USERNAME: ${PACS_INTEGRATION_DB_USERNAME}
-      PACS_INTEGRATION_DB_PASSWORD: ${PACS_INTEGRATION_DB_PASSWORD}
-
   sms-service:
     image: bahmni/sms-service:${SMS_SERVICE_IMAGE_TAG:?}
     profiles: ["sms"]
