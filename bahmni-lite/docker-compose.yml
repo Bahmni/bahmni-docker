@@ -376,17 +376,6 @@ services:
     volumes:
       - 'sms-token:/opt/tokens'
 
-  atomfeed-console:
-    image: bahmni/atomfeed-console:latest
-    profiles: ["atomfeed-console"]
-    restart: ${RESTART_POLICY}
-    environment:
-      TZ: ${TZ}
-      OPENMRS_DB_HOST: ${OPENMRS_DB_HOST}
-      OPENMRS_DB_NAME: ${OPENMRS_DB_NAME}
-      OPENMRS_DB_USERNAME: ${OPENMRS_DB_USERNAME}
-      OPENMRS_DB_PASSWORD: ${OPENMRS_DB_PASSWORD}
-
   crater-atomfeed:
     image: bahmni/crater-atomfeed:${CRATER_ATOMFEED_IMAGE_TAG:?}
     profiles: ["crater","bahmni-lite"]
